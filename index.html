@@ -56,6 +56,7 @@
       <p class="eyebrow">GALLERY</p>
       <h2>우리의 순간</h2>
       <div id="gallery" class="gallery"></div>
+      <button id="galleryMore" class="btn ghost more">더보기 +</button>
     </section>
 
     <section class="wash fade">
@@ -98,7 +99,11 @@
     </footer>
   </main>
 
-  <div id="lightbox" class="lightbox" hidden><img alt="" /></div>
+  <div id="lightbox" class="lightbox" hidden>
+    <button id="lbClose" class="lb-close" aria-label="닫기">×</button>
+    <img alt="" />
+    <div class="lb-nav"><button id="lbPrev" aria-label="이전">‹</button><span id="lbCount"></span><button id="lbNext" aria-label="다음">›</button></div>
+  </div>
   <div id="toast" class="toast"></div>
 
   <script src="config.js"></script>

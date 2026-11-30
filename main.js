@@ -45,15 +45,42 @@
     : diff === 0 ? "오늘은 저희의 결혼식 날입니다"
     : `저희가 결혼한 지 ${-diff}일째입니다`;
 
-  // 갤러리
-  const lb = $("lightbox");
-  W.gallery.forEach((src) => {
-    const img = document.createElement("img");
-    img.src = src; img.loading = "lazy"; img.alt = "";
-    img.onclick = () => { lb.querySelector("img").src = src; lb.hidden = false; };
-    $("gallery").appendChild(img);
+  // 갤러리: 썸네일 9장씩, 누르면 크게 보기(좌우 넘김·스와이프)
+  const lb = $("lightbox"), lbImg = lb.querySelector("img");
+  const thumb = (src) => src.replace("images/gallery/", "images/gallery/thumb/");
+  const STEP = 9;
+  let shown = 0, cur = 0;
+  const openLb = (i) => { cur = (i + W.gallery.length) % W.gallery.length; lbImg.src = W.gallery[cur]; $("lbCount").textContent = `${cur + 1} / ${W.gallery.length}`; lb.hidden = false; };
+  const showMore = () => {
+    W.gallery.slice(shown, shown + STEP).forEach((src, k) => {
+      const i = shown + k;
+      const img = document.createElement("img");
+      img.src = thumb(src); img.loading = "lazy"; img.alt = `사진 ${i + 1}`;
+      img.onclick = () => openLb(i);
+      $("gallery").appendChild(img);
+    });
+    shown = Math.min(shown + STEP, W.gallery.length);
+    $("galleryMore").hidden = shown >= W.gallery.length;
+  };
+  $("galleryMore").onclick = showMore;
+  showMore();
+  $("lbPrev").onclick = (e) => { e.stopPropagation(); openLb(cur - 1); };
+  $("lbNext").onclick = (e) => { e.stopPropagation(); openLb(cur + 1); };
+  $("lbClose").onclick = () => (lb.hidden = true);
+  lb.onclick = (e) => { if (e.target === lb) lb.hidden = true; };
+  let sx = null;
+  lb.addEventListener("touchstart", (e) => (sx = e.touches[0].clientX), { passive: true });
+  lb.addEventListener("touchend", (e) => {
+    if (sx === null) return;
+    const dx = e.changedTouches[0].clientX - sx; sx = null;
+    if (Math.abs(dx) > 40) openLb(cur + (dx < 0 ? 1 : -1));
   });
-  lb.onclick = () => (lb.hidden = true);
+  document.addEventListener("keydown", (e) => {
+    if (lb.hidden) return;
+    if (e.key === "Escape") lb.hidden = true;
+    if (e.key === "ArrowLeft") openLb(cur - 1);
+    if (e.key === "ArrowRight") openLb(cur + 1);
+  });
 
   // 오시는 길
   const v = W.venue;
