@@ -1,0 +1,141 @@
+:root {
+  --bg: #f4f1ec;
+  --card: #fffdf9;
+  --ink: #3b3633;
+  --muted: #8a817a;
+  --accent: #b5838d;
+  --line: #e7e0d8;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Noto Sans KR", sans-serif;
+  font-weight: 300;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+}
+
+.card {
+  max-width: 430px;
+  margin: 0 auto;
+  background: var(--card);
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+section {
+  padding: 64px 28px;
+  text-align: center;
+  border-bottom: 1px solid var(--line);
+}
+
+.eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.3em;
+  color: var(--accent);
+  margin-bottom: 24px;
+}
+
+h1, .big, .greeting, footer { font-family: "Gowun Batang", serif; }
+.big { font-size: 20px; margin-bottom: 8px; }
+.muted { color: var(--muted); font-size: 14px; margin-bottom: 20px; }
+
+/* 커버 */
+.cover { padding: 0; position: relative; }
+.cover img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; background: var(--line); }
+.cover-text { padding: 40px 28px 56px; }
+.cover h1 { font-size: 28px; font-weight: 400; margin-bottom: 16px; }
+.cover .amp { color: var(--accent); margin: 0 12px; font-size: 22px; }
+.cover p:not(.eyebrow) { color: var(--muted); font-size: 15px; }
+
+/* 인사말 */
+.greeting { white-space: pre-line; font-size: 16px; line-height: 2.1; margin-bottom: 40px; }
+.parents p { margin: 6px 0; }
+.parents b { font-weight: 500; font-size: 17px; }
+
+/* 달력 */
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px 0;
+  margin: 28px 0 20px;
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+.calendar .dow { color: var(--muted); font-size: 12px; }
+.calendar .sun { color: #c86b6b; }
+.calendar .day { line-height: 36px; }
+.calendar .today {
+  background: var(--accent);
+  color: #fff;
+  border-radius: 50%;
+  width: 36px;
+  margin: 0 auto;
+}
+.dday { font-size: 14px; color: var(--muted); }
+.dday b { color: var(--accent); font-weight: 500; }
+
+/* 갤러리 */
+.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.gallery img { width: 100%; aspect-ratio: 1; object-fit: cover; cursor: pointer; background: var(--line); }
+
+.lightbox {
+  position: fixed; inset: 0; background: rgba(0, 0, 0, 0.9);
+  display: flex; align-items: center; justify-content: center; z-index: 10;
+}
+.lightbox[hidden] { display: none; }
+.lightbox img { max-width: 100%; max-height: 100%; }
+
+/* 오시는 길 */
+.map { width: 100%; margin: 24px 0 12px; border-radius: 8px; }
+.map-links { display: flex; gap: 8px; justify-content: center; margin: 16px 0 32px; }
+.map-links a {
+  flex: 1; padding: 10px 0; border: 1px solid var(--line); border-radius: 8px;
+  font-size: 13px; color: var(--ink); text-decoration: none;
+}
+.transport { text-align: left; font-size: 14px; }
+.transport dt { font-weight: 500; margin-top: 16px; color: var(--accent); }
+.transport dd { color: var(--muted); }
+a { color: inherit; }
+
+/* 계좌 */
+.accounts { border: 1px solid var(--line); border-radius: 8px; margin-bottom: 10px; text-align: left; }
+.accounts summary { padding: 14px 16px; cursor: pointer; font-size: 15px; list-style: none; }
+.accounts summary::after { content: "▾"; float: right; color: var(--muted); }
+.accounts[open] summary::after { content: "▴"; }
+.acc-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 12px 16px; border-top: 1px solid var(--line); font-size: 14px;
+}
+.acc-row small { display: block; color: var(--muted); font-size: 12px; }
+.acc-row button {
+  border: 1px solid var(--line); background: none; border-radius: 6px;
+  padding: 6px 10px; font-size: 12px; color: var(--ink); cursor: pointer;
+}
+
+/* 버튼 */
+.btn {
+  display: block; width: 100%; padding: 14px; margin-top: 10px;
+  border: none; border-radius: 8px; background: var(--accent); color: #fff;
+  font-family: inherit; font-size: 15px; text-decoration: none; cursor: pointer;
+}
+.btn.kakao { background: #fee500; color: #191919; }
+.share { border-bottom: none; }
+
+footer { text-align: center; padding: 32px 0 56px; color: var(--muted); }
+
+.toast {
+  position: fixed; left: 50%; bottom: 40px; transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.75); color: #fff; padding: 10px 18px;
+  border-radius: 20px; font-size: 13px; opacity: 0; transition: opacity 0.3s; pointer-events: none;
+}
+.toast.show { opacity: 1; }
+
+/* 스크롤 등장 */
+.fade { opacity: 0; transform: translateY(24px); transition: opacity 0.8s, transform 0.8s; }
+.fade.in { opacity: 1; transform: none; }
