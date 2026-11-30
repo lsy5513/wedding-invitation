@@ -23,7 +23,7 @@ window.WEDDING = {
     lat: 37.5051235,
     lng: 127.0344262,
     // 카카오맵 '지도 퍼가기' 코드의 timestamp와 key (비워 두면 기본 지도가 나옵니다)
-    kakaoRoughmap: { timestamp: "", key: "" },
+    kakaoRoughmap: { timestamp: "1796018164409", key: "5vy3d7xwusn" },
   },
 
   greeting: `서로 마주 보며 다져온 사랑을
