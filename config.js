@@ -2,8 +2,8 @@
 //  청첩장 내용은 이 파일만 고치면 됩니다.
 // ============================================================
 window.WEDDING = {
-  groom: { name: "이승윤", father: "이상호", mother: "현순희", order: "아들" },
-  bride: { name: "김민주", father: "김준호", mother: "심재인", order: "딸" },
+  groom: { name: "이승윤", father: "이상호", mother: "현순희", order: "장남" },
+  bride: { name: "김민주", father: "김준호", mother: "심재인", order: "장녀" },
 
   // 예식 일시 (24시간제, 한국 시간)
   date: "2027-04-17T15:30:00+09:00",
