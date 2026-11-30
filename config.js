@@ -17,7 +17,7 @@ window.WEDDING = {
     address: "서울특별시 강남구 논현로 549",
     tel: "02-562-1121",
     naverMap: "https://map.naver.com/p/entry/place/1106412731",
-    kakaoMap: "https://map.kakao.com/link/map/%EB%8D%94%EC%B1%84%ED%94%8C%EC%95%B3%EB%85%BC%ED%98%84,37.5051235,127.0344262",
+    kakaoMap: "https://kko.to/5BPLhk0PFo",
     tmap: "",
     // 약도 지도 중심 좌표 (OpenStreetMap 기준)
     lat: 37.5051235,
