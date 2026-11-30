@@ -15,17 +15,19 @@
   $("coverImg").src = W.coverImage;
   $("groomName").textContent = W.groom.name;
   $("brideName").textContent = W.bride.name;
-  $("coverDate").textContent = `${Y}. ${M}. ${D}. ${dow}요일 ${timeStr}`;
-  $("coverVenue").textContent = `${W.venue.name} ${W.venue.hall}`;
+  const pad = (n) => String(n).padStart(2, "0");
+  if (W.coverTitle) $("coverEn").textContent = W.coverTitle;
+  $("coverDate").textContent = `${Y}. ${pad(M)}. ${pad(D)}. ${["SUN","MON","TUE","WED","THU","FRI","SAT"][kst.getUTCDay()]} ${h > 12 ? h - 12 : h}:${pad(m)} ${h < 12 ? "AM" : "PM"}`;
 
   // 인사말·혼주
   $("greeting").textContent = W.greeting;
-  const parentLine = (p) => `${p.father} · ${p.mother}의 ${p.order} <b>${p.name}</b>`;
+  const parentLine = (p) => `${p.father} · ${p.mother}<small>의 ${p.order}</small><b>${p.name.slice(1)}</b>`;
   $("groomParents").innerHTML = parentLine(W.groom);
   $("brideParents").innerHTML = parentLine(W.bride);
 
   // 달력
-  $("dateLong").textContent = `${Y}년 ${M}월 ${D}일 ${dow}요일 ${timeStr}`;
+  $("dateBig").textContent = `${Y}. ${pad(M)}. ${pad(D)}`;
+  $("dateSub").textContent = `${dow}요일 ${timeStr} · ${W.venue.name} ${W.venue.hall}`;
   const cal = $("calendar");
   DOW.forEach((x, i) => cal.insertAdjacentHTML("beforeend", `<div class="dow${i === 0 ? " sun" : ""}">${x}</div>`));
   const first = new Date(Date.UTC(Y, M - 1, 1)).getUTCDay();
@@ -34,13 +36,14 @@
   for (let day = 1; day <= last; day++) {
     const col = (first + day - 1) % 7;
     const cls = ["day", col === 0 ? "sun" : "", day === D ? "today" : ""].join(" ");
-    cal.insertAdjacentHTML("beforeend", `<div class="${cls}">${day}</div>`);
+    cal.insertAdjacentHTML("beforeend", `<div class="${cls}"><span>${day}</span></div>`);
   }
   const diff = Math.ceil((d - new Date()) / 86400000);
-  $("dday").innerHTML =
-    diff > 0 ? `${W.groom.name} ♥ ${W.bride.name}의 결혼식이 <b>${diff}일</b> 남았습니다`
-    : diff === 0 ? `오늘은 <b>결혼식 날</b>입니다`
-    : `저희 결혼한 지 <b>${-diff}일</b>째입니다`;
+  $("ddayNum").textContent = diff > 0 ? `D-${diff}` : diff === 0 ? "D-Day" : `D+${-diff}`;
+  $("ddayText").textContent =
+    diff > 0 ? `${W.groom.name.slice(1)} ♥ ${W.bride.name.slice(1)}의 결혼식이 ${diff}일 남았습니다`
+    : diff === 0 ? "오늘은 저희의 결혼식 날입니다"
+    : `저희가 결혼한 지 ${-diff}일째입니다`;
 
   // 갤러리
   const lb = $("lightbox");
@@ -61,7 +64,7 @@
   [["naverMap", v.naverMap], ["kakaoMap", v.kakaoMap], ["tmap", v.tmap]].forEach(([id, url]) => {
     if (url) $(id).href = url; else $(id).remove();
   });
-  W.transport.forEach((t) => $("transport").insertAdjacentHTML("beforeend", `<dt>${t.title}</dt><dd>${t.body}</dd>`));
+  W.transport.forEach((t) => $("transport").insertAdjacentHTML("beforeend", `<div><dt>${t.title}</dt><dd>${t.body}</dd></div>`));
 
   // 계좌
   const toast = (msg) => { const t = $("toast"); t.textContent = msg; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 1800); };

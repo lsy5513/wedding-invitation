@@ -5,6 +5,9 @@ window.WEDDING = {
   groom: { name: "이승윤", father: "이상호", mother: "현순희", order: "장남" },
   bride: { name: "김민주", father: "김준호", mother: "심재인", order: "장녀" },
 
+  // 커버 영문 제목
+  coverTitle: "Seungyun & Minju",
+
   // 예식 일시 (24시간제, 한국 시간)
   date: "2027-04-17T15:30:00+09:00",
 
