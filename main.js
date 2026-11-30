@@ -89,7 +89,14 @@
   $("venueName").textContent = `${v.name} ${v.hall}`;
   $("venueAddr").textContent = v.address;
   if (v.tel) { $("venueTel").textContent = v.tel; $("venueTel").href = `tel:${v.tel}`; } else $("venueTel").parentElement.remove();
-  if (window.L && v.lat) {
+  const rm = v.kakaoRoughmap || {};
+  if (rm.key && window.daum && daum.roughmap) {
+    // 카카오맵 약도
+    const box = $("map");
+    box.classList.add("kakao");
+    box.innerHTML = `<div id="daumRoughmapContainer${rm.timestamp}" class="root_daum_roughmap root_daum_roughmap_landing"></div>`;
+    new daum.roughmap.Lander({ timestamp: rm.timestamp, key: rm.key, mapWidth: String(box.clientWidth || 440), mapHeight: "300" }).render();
+  } else if (window.L && v.lat) {
     const map = L.map("map", { scrollWheelZoom: false, dragging: !L.Browser.mobile, tap: false, attributionControl: true }).setView([v.lat, v.lng], 17);
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap" }).addTo(map);
     L.marker([v.lat, v.lng]).addTo(map).bindPopup(`<b>${v.name}</b><br>${v.hall}`).openPopup();
