@@ -56,7 +56,7 @@
   const v = W.venue;
   $("venueName").textContent = `${v.name} ${v.hall}`;
   $("venueAddr").textContent = v.address;
-  $("venueTel").textContent = v.tel; $("venueTel").href = `tel:${v.tel}`;
+  if (v.tel) { $("venueTel").textContent = v.tel; $("venueTel").href = `tel:${v.tel}`; } else $("venueTel").parentElement.remove();
   if (v.mapImage) $("mapImg").src = v.mapImage; else $("mapImg").remove();
   [["naverMap", v.naverMap], ["kakaoMap", v.kakaoMap], ["tmap", v.tmap]].forEach(([id, url]) => {
     if (url) $(id).href = url; else $(id).remove();
