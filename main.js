@@ -17,7 +17,7 @@
   $("brideName").textContent = W.bride.name;
   const pad = (n) => String(n).padStart(2, "0");
   if (W.coverTitle) $("coverEn").textContent = W.coverTitle;
-  $("coverDate").textContent = `${Y}. ${pad(M)}. ${pad(D)}. ${["SUN","MON","TUE","WED","THU","FRI","SAT"][kst.getUTCDay()]} ${h > 12 ? h - 12 : h}:${pad(m)} ${h < 12 ? "AM" : "PM"}`;
+  $("coverDate").textContent = `${Y}년 ${M}월 ${D}일 ${dow}요일 ${timeStr}`;
 
   $("coverVenue").textContent = `${W.venue.name} ${W.venue.hall}`;
 
