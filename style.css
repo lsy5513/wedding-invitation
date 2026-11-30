@@ -51,25 +51,19 @@ h2 {
 .muted { color: var(--muted); }
 .vline { width: 1px; height: 36px; background: #bbb; margin: 36px auto; }
 
-/* 커버: 사진 위 흰 글씨 */
-.cover { position: relative; padding: 0; color: #fff; background: #333; }
-.cover img { display: block; width: 100%; aspect-ratio: 3 / 4.4; object-fit: cover; }
-.cover::after {
-  content: ""; position: absolute; inset: 0;
-  background: linear-gradient(rgba(0,0,0,.28), transparent 38%, transparent 60%, rgba(0,0,0,.45));
-}
-.cover-top, .cover-bottom { position: absolute; left: 0; right: 0; z-index: 1; text-align: center; padding: 0 24px; }
-.cover-top { top: 52px; }
-.cover-top .eyebrow { color: rgba(255,255,255,.85); font-size: 10px; }
+/* 커버: 흰 바탕 위 제목 → 사진 → 이름·날짜 */
+.cover { padding: 0; background: var(--paper); }
+.cover-top { padding: 56px 24px 32px; text-align: center; }
 .cover-top h1 {
-  font: italic 400 44px/1.1 var(--serif-en);
+  font: italic 400 42px/1.1 var(--serif-en);
   letter-spacing: -0.01em;
-  margin-top: 14px;
+  margin-top: 12px;
 }
-.cover-bottom { bottom: 36px; }
+.cover img { display: block; width: 100%; aspect-ratio: 3 / 4.2; object-fit: cover; object-position: center 40%; }
+.cover-bottom { padding: 32px 24px 64px; text-align: center; }
 .cover-names { font: 400 21px/1.6 var(--serif-ko); letter-spacing: 0.18em; }
-.cover-names .amp { font: italic 18px var(--serif-en); margin: 0 10px; opacity: .8; letter-spacing: 0; }
-.cover-date { font: 500 13px/2 var(--serif-en); letter-spacing: 0.22em; margin-top: 6px; opacity: .9; }
+.cover-names .amp { font: italic 18px var(--serif-en); margin: 0 10px; color: var(--muted); letter-spacing: 0; }
+.cover-date { font: 500 13px/2 var(--serif-en); letter-spacing: 0.22em; margin-top: 6px; color: var(--muted); }
 
 /* 인사말 */
 .greeting { white-space: pre-line; line-height: 2.2; color: #444; }
