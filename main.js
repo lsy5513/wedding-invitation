@@ -127,21 +127,31 @@
   if (W.rsvpUrl) $("rsvpBtn").href = W.rsvpUrl; else $("rsvpSection").remove();
 
   // 공유
-  $("copyBtn").onclick = () => copy(location.href, "링크가 복사되었습니다");
+  const shareUrl = location.origin + location.pathname;
+  const shareTitle = `${W.groom.name} ♥ ${W.bride.name} 결혼합니다`;
+  $("copyBtn").onclick = () => copy(shareUrl, "링크가 복사되었습니다");
   if (W.kakaoJsKey && window.Kakao) {
+    // 카카오 공유 카드 (JavaScript 키 필요)
     Kakao.init(W.kakaoJsKey);
     $("kakaoBtn").onclick = () => Kakao.Share.sendDefault({
       objectType: "feed",
       content: {
-        title: `${W.groom.name} ♥ ${W.bride.name} 결혼합니다`,
-        description: `${Y}년 ${M}월 ${D}일 ${dow}요일 ${timeStr}\n${v.name}`,
-        imageUrl: new URL(W.coverImage, location.href).href,
-        link: { mobileWebUrl: location.href, webUrl: location.href },
+        title: shareTitle,
+        description: `${Y}년 ${M}월 ${D}일 ${dow}요일 ${timeStr}\n${v.name} ${v.hall}`,
+        imageUrl: new URL("images/og-cover.jpg", shareUrl).href,
+        link: { mobileWebUrl: shareUrl, webUrl: shareUrl },
       },
-      buttons: [{ title: "청첩장 보기", link: { mobileWebUrl: location.href, webUrl: location.href } }],
+      buttons: [{ title: "청첩장 보기", link: { mobileWebUrl: shareUrl, webUrl: shareUrl } }],
     });
   } else {
-    $("kakaoBtn").remove();
+    // 키가 없을 때: 휴대폰 공유창(카카오톡 선택), 안 되면 링크 복사
+    $("kakaoBtn").onclick = async () => {
+      if (navigator.share) {
+        try { await navigator.share({ title: shareTitle, url: shareUrl }); return; }
+        catch (e) { if (e.name === "AbortError") return; }
+      }
+      copy(shareUrl, "링크를 복사했어요. 카카오톡 대화방에 붙여넣어 주세요");
+    };
   }
 
   // 스크롤 등장 효과
