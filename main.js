@@ -19,6 +19,8 @@
   if (W.coverTitle) $("coverEn").textContent = W.coverTitle;
   $("coverDate").textContent = `${Y}. ${pad(M)}. ${pad(D)}. ${["SUN","MON","TUE","WED","THU","FRI","SAT"][kst.getUTCDay()]} ${h > 12 ? h - 12 : h}:${pad(m)} ${h < 12 ? "AM" : "PM"}`;
 
+  $("coverVenue").textContent = `${W.venue.name} ${W.venue.hall}`;
+
   // 인사말·혼주
   $("greeting").textContent = W.greeting;
   const parentLine = (p) => `${p.father} · ${p.mother}<small>의 ${p.order}</small><b>${p.name.slice(1)}</b>`;
