@@ -63,8 +63,8 @@ h2 {
 .cover-bottom { padding: 32px 24px 64px; text-align: center; }
 .cover-names { font: 400 21px/1.6 var(--serif-ko); letter-spacing: 0.18em; }
 .cover-names .amp { font: italic 18px var(--serif-en); margin: 0 10px; color: var(--muted); letter-spacing: 0; }
-.cover-venue { font-size: 13px; color: var(--muted); margin-top: 2px; letter-spacing: 0.04em; }
-.cover-date { font: 500 13px/2 var(--serif-en); letter-spacing: 0.22em; margin-top: 6px; color: var(--muted); }
+.cover-venue { font: 400 14px/1.8 var(--sans); color: #555; letter-spacing: 0.02em; }
+.cover-date { font: 400 15px/1.8 var(--sans); letter-spacing: 0.02em; margin-top: 10px; color: var(--ink); }
 
 /* 인사말 */
 .greeting { white-space: pre-line; line-height: 2.2; color: #444; }
