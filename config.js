@@ -15,12 +15,13 @@ window.WEDDING = {
     name: "더채플앳논현",
     hall: "라메르홀",
     address: "서울특별시 강남구 논현로 549",
-    tel: "", // 예식장 대표번호 확인 후 입력
-    // 지도 앱에서 장소를 검색해 공유 링크를 붙여 넣으세요
-    naverMap: "https://map.naver.com/p/search/%EB%8D%94%EC%B1%84%ED%94%8C%EC%95%B3%EB%85%BC%ED%98%84",
-    kakaoMap: "https://map.kakao.com/?q=%EB%8D%94%EC%B1%84%ED%94%8C%EC%95%B3%EB%85%BC%ED%98%84",
+    tel: "02-562-1121",
+    naverMap: "https://map.naver.com/p/entry/place/1106412731",
+    kakaoMap: "https://map.kakao.com/link/map/%EB%8D%94%EC%B1%84%ED%94%8C%EC%95%B3%EB%85%BC%ED%98%84,37.5051235,127.0344262",
     tmap: "",
-    mapImage: "images/map.jpg", // 약도 이미지 (없으면 "" 로)
+    // 약도 지도 중심 좌표 (OpenStreetMap 기준)
+    lat: 37.5051235,
+    lng: 127.0344262,
   },
 
   greeting: `서로 마주 보며 다져온 사랑을
@@ -31,9 +32,9 @@ window.WEDDING = {
 축복해 주시면 감사하겠습니다.`,
 
   transport: [
-    { title: "지하철", body: "9호선 언주역 인근 (출구·도보 시간 확인 후 수정)" },
-    { title: "버스", body: "(정류장·노선 확인 후 입력)" },
-    { title: "주차", body: "예식장 주차장 이용 (무료 시간 확인 후 수정) — 주차가 혼잡하니 대중교통을 권해 드립니다" },
+    { title: "지하철", body: "9호선 언주역 7번 출구에서 직진 150m (도보 3분)\n2호선 역삼역에서 도보 450m" },
+    { title: "버스", body: "차병원(역삼방면) 정류장 하차 후 역삼역 방면 50m 앞 오른쪽 건물\n간선 147 · 463 / 지선 4211 / 광역 3600 · 9600" },
+    { title: "주차", body: "건물(와이타워) 주차장 이용 — 주차가 혼잡하니 대중교통을 권해 드립니다\n셔틀버스는 운행하지 않습니다" },
   ],
 
   // 갤러리: images/gallery/ 사진 (썸네일은 images/gallery/thumb/ 에 같은 이름)

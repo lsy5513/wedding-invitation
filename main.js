@@ -23,7 +23,7 @@
 
   // 인사말·혼주
   $("greeting").textContent = W.greeting;
-  const parentLine = (p) => `${p.father} · ${p.mother}<small>의 ${p.order}</small><b>${p.name.slice(1)}</b>`;
+  const parentLine = (p) => `${p.father} · ${p.mother}<small>의 ${p.order}</small><b>${p.name}</b>`;
   $("groomParents").innerHTML = parentLine(W.groom);
   $("brideParents").innerHTML = parentLine(W.bride);
 
@@ -43,7 +43,7 @@
   const diff = Math.ceil((d - new Date()) / 86400000);
   $("ddayNum").textContent = diff > 0 ? `D-${diff}` : diff === 0 ? "D-Day" : `D+${-diff}`;
   $("ddayText").textContent =
-    diff > 0 ? `${W.groom.name.slice(1)} ♥ ${W.bride.name.slice(1)}의 결혼식이 ${diff}일 남았습니다`
+    diff > 0 ? `${W.groom.name} ♥ ${W.bride.name}의 결혼식이 ${diff}일 남았습니다`
     : diff === 0 ? "오늘은 저희의 결혼식 날입니다"
     : `저희가 결혼한 지 ${-diff}일째입니다`;
 
@@ -89,11 +89,15 @@
   $("venueName").textContent = `${v.name} ${v.hall}`;
   $("venueAddr").textContent = v.address;
   if (v.tel) { $("venueTel").textContent = v.tel; $("venueTel").href = `tel:${v.tel}`; } else $("venueTel").parentElement.remove();
-  if (v.mapImage) $("mapImg").src = v.mapImage; else $("mapImg").remove();
+  if (window.L && v.lat) {
+    const map = L.map("map", { scrollWheelZoom: false, dragging: !L.Browser.mobile, tap: false, attributionControl: true }).setView([v.lat, v.lng], 17);
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap" }).addTo(map);
+    L.marker([v.lat, v.lng]).addTo(map).bindPopup(`<b>${v.name}</b><br>${v.hall}`).openPopup();
+  } else $("map").remove();
   [["naverMap", v.naverMap], ["kakaoMap", v.kakaoMap], ["tmap", v.tmap]].forEach(([id, url]) => {
     if (url) $(id).href = url; else $(id).remove();
   });
-  W.transport.forEach((t) => $("transport").insertAdjacentHTML("beforeend", `<div><dt>${t.title}</dt><dd>${t.body}</dd></div>`));
+  W.transport.forEach((t) => $("transport").insertAdjacentHTML("beforeend", `<div><dt>${t.title}</dt><dd>${t.body.replace(/\n/g, "<br>")}</dd></div>`));
 
   // 계좌
   const toast = (msg) => { const t = $("toast"); t.textContent = msg; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 1800); };

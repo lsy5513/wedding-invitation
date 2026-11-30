@@ -108,7 +108,8 @@ h2 {
 .venue-name { font: 400 18px/1.6 var(--serif-ko); }
 .venue-addr { font-size: 13px; color: var(--muted); margin-top: 2px; }
 .venue-tel { font-size: 13px; color: var(--muted); }
-.map { display: block; width: calc(100% + 56px); margin: 28px -28px 0; }
+.map { display: block; width: calc(100% + 56px); height: 280px; margin: 28px -28px 0; background: var(--line); z-index: 0; }
+.map .leaflet-tile-pane { filter: grayscale(1) contrast(.95); }
 .map-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
 .map-links a {
   padding: 12px 0; border: 1px solid var(--line); background: #fff;
