@@ -3,7 +3,7 @@
 // ============================================================
 window.WEDDING = {
   groom: { name: "이승윤", father: "이상호", mother: "현순희", order: "아들" },
-  bride: { name: "이승윤", father: "김준호", mother: "심재인", order: "딸" },
+  bride: { name: "김민주", father: "김준호", mother: "심재인", order: "딸" },
 
   // 예식 일시 (24시간제, 한국 시간)
   date: "2027-04-17T15:30:00+09:00",
@@ -47,7 +47,7 @@ window.WEDDING = {
       { who: "신랑 아버지", bank: "OO은행", number: "000-0000-0000", holder: "이상호" },
     ],
     bride: [
-      { who: "신부", bank: "OO은행", number: "000-0000-0000", holder: "이승윤" },
+      { who: "신부", bank: "OO은행", number: "000-0000-0000", holder: "김민주" },
       { who: "신부 어머니", bank: "OO은행", number: "000-0000-0000", holder: "심재인" },
     ],
   },
